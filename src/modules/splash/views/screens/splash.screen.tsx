@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SPLASH_ANIMATION_MS } from "../../models/splash.model";
 import { useSplashViewModel } from "../../viewmodels/splash.viewmodel";
+import { NoConnection } from "../components/no-connection";
 import { Wordmark } from "../components/wordmark";
 
 const EASE_OUT = Easing.bezier(0.0, 0.0, 0.58, 1.0);
@@ -25,7 +26,6 @@ const ICON_END_SIZE = 20;
 
 type EasingFn = ReturnType<typeof Easing.bezier>;
 
-/** Animates to `to` between two points of the timeline (0 = start, 1 = end) */
 function interval(to: number, begin: number, end: number, easing: EasingFn) {
   return withDelay(
     begin * SPLASH_ANIMATION_MS,
@@ -87,11 +87,25 @@ export function SplashView() {
     opacity: taglineOpacity.get(),
   }));
 
+  if (vm.status === "offline") {
+    return (
+      <>
+        <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
+        <NoConnection
+          title={vm.offline.title}
+          message={vm.offline.message}
+          retryLabel={vm.offline.retry}
+          retrying={vm.retrying}
+          onRetry={vm.retry}
+        />
+      </>
+    );
+  }
+
   return (
     <View className="flex-1 bg-background">
       <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
 
-      {/* Invisible copy of the wordmark: measures its full width for the reveal */}
       <View className="pointer-events-none absolute left-0 top-0 flex-row opacity-0">
         <View
           className="flex-row items-end pl-[8px]"

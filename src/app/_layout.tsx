@@ -24,6 +24,9 @@ export default function RootLayout() {
         headerShown: false,
         contentStyle: { backgroundColor: colors.background },
       }}
-    />
+    >
+      <Stack.Screen name="index" />
+      <Stack.Screen name="home" options={{ animation: "fade" }} />
+    </Stack>
   );
 }
