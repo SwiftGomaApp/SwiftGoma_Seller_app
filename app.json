@@ -37,7 +37,8 @@
             "image": "./assets/images/splash-blank.png"
           }
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,

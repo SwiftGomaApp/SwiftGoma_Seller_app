@@ -26,6 +26,10 @@ export default function RootLayout() {
       }}
     >
       <Stack.Screen name="index" />
+      <Stack.Screen
+        name="onboarding"
+        options={{ animation: "fade", gestureEnabled: false }}
+      />
       <Stack.Screen name="home" options={{ animation: "fade" }} />
     </Stack>
   );

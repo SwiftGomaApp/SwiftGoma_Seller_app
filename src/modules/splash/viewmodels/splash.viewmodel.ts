@@ -1,6 +1,8 @@
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { hasSeenOnboarding } from "@/modules/onboarding/models/onboarding.model";
+
 import {
   hasInternet,
   offlineContent,
@@ -49,7 +51,8 @@ export function useSplashViewModel(): SplashViewState {
   }, []);
 
   useEffect(() => {
-    if (status === "online") router.replace("/home");
+    if (status === "online")
+      router.replace(hasSeenOnboarding() ? "/home" : "/onboarding");
   }, [status, router]);
 
   return {
