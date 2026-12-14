@@ -5,6 +5,7 @@ import { Text, View } from "react-native";
 
 import { useThemeColors } from "@/core/theme";
 import { Button } from "@/shared/ui/button";
+import { DialogFrame, OtpPrompt } from "@/shared/ui/dialog";
 import { AppSheet, SheetHeader } from "@/shared/ui/sheet";
 
 import { useHomeViewModel } from "../../viewmodels/home.viewmodel";
@@ -53,7 +54,51 @@ export function HomeView() {
           onPress={() => vm.setSheetOpen(true)}
           style={{ marginTop: 8 }}
         />
+
+        {/* Dialog preview */}
+        <Button
+          label="Ouvrir la boîte de dialogue"
+          variant="outline"
+          size="lg"
+          fullWidth
+          onPress={() => vm.setDialogOpen(true)}
+        />
+        <Button
+          label="Saisir un code"
+          variant="outline"
+          size="lg"
+          fullWidth
+          onPress={() => vm.setOtpOpen(true)}
+        />
       </View>
+
+      <DialogFrame
+        visible={vm.isDialogOpen}
+        title="Exemple de boîte de dialogue"
+        message="Voulez-vous confirmer cette action ?"
+        onRequestClose={() => vm.setDialogOpen(false)}
+        buttons={[
+          {
+            label: "Annuler",
+            variant: "cancel",
+            onPress: () => vm.setDialogOpen(false),
+          },
+          {
+            label: "Confirmer",
+            variant: "default",
+            onPress: () => vm.setDialogOpen(false),
+          },
+        ]}
+      />
+
+      <OtpPrompt
+        visible={vm.isOtpOpen}
+        onVisibleChange={vm.setOtpOpen}
+        title="Code de vérification"
+        message="Saisissez le code à 6 chiffres reçu par SMS."
+        loading={false}
+        onVerify={() => vm.setOtpOpen(false)}
+      />
 
       <AppSheet
         isOpen={vm.isSheetOpen}
