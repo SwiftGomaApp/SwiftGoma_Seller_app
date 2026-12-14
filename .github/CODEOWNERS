@@ -1,0 +1,7 @@
+# Every file: request a review from the owner(s)
+*            @gbalekage
+
+# CI/CD, app identity and build config need an extra careful review
+/.github/    @gbalekage
+/app.json    @gbalekage
+/eas.json    @gbalekage

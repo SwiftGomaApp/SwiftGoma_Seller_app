@@ -1,0 +1,90 @@
+name: Bug report
+description: Something in the seller app doesn't work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please fill in as much as you can.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Accounts / sign-in
+        - Account recovery
+        - Seller onboarding (KYC / shop)
+        - Shop profile / settings
+        - Products / catalogue
+        - Stock / inventory
+        - Orders
+        - Payments / wallet / withdrawals
+        - Advertising
+        - Notifications
+        - Language / translations
+        - UI / theme / dark mode
+        - Build / release
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the screen, what you tapped and what you saw. Screenshots or a screen recording help a lot.
+      placeholder: "On the Add product screen, tapping Save shows a blank screen"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - iOS
+        - Web
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build
+      options:
+        - Expo Go
+        - Development build
+        - Preview build
+        - Production (store)
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS version
+      placeholder: "Samsung A54, Android 15"
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      placeholder: "1.0.0"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste relevant logs (Metro, Logcat, Xcode, Sentry). Remove any personal data, tokens or keys first.
+      render: shell

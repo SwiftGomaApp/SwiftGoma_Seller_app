@@ -1,0 +1,43 @@
+name: Feature request
+description: Propose a new feature or a change to the seller app
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What need or problem does this solve for sellers?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Screens, flows, data shown, messages. Mockups welcome.
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Spec section
+      description: Related section of the project documentation, if any
+      placeholder: "Fonctionnalité : Produits"
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platforms
+      options:
+        - label: Android
+        - label: iOS
+        - label: Web
+  - type: checkboxes
+    id: server
+    attributes:
+      label: Server work
+      options:
+        - label: Needs a new or changed API endpoint on SwiftGoma Server
+  - type: textarea
+    id: notes
+    attributes:
+      label: Open questions / notes

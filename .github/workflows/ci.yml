@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+  workflow_call: # reused by release.yml before building
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Do not rename: "Install, check & bundle" is a required status check in the rulesets
+    name: Install, check & bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Expo doctor (SDK versions and config)
+        run: npx expo-doctor
+
+      - name: Native folders must not be committed
+        run: |
+          if [ -d ios ] || [ -d android ]; then
+            echo "::error::ios/ or android/ is committed. They are generated (CNG): configure app.json instead."
+            exit 1
+          fi
+
+      - name: Security audit (production deps)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Bundle check (Android, iOS & web compile)
+        run: npx expo export --platform android --platform ios --platform web --output-dir dist
+
+      - name: Bundle summary
+        if: success()
+        run: |
+          {
+            echo "### Bundle sizes"
+            echo '```'
+            du -sh dist/_expo/static/js/* 2>/dev/null || du -sh dist
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,76 @@
+name: Release (production build)
+
+# Starts production builds on EAS when main changes.
+# Off until the repository variable EAS_ENABLED is set to "true" and the
+# EXPO_TOKEN secret exists (expo.dev > Account settings > Access tokens).
+# Needs eas.json with a "production" profile and the EAS projectId in app.json
+# (run `npx eas-cli@latest init` and `npx eas-cli@latest build:configure` once).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # manual "Run workflow" button
+    inputs:
+      platform:
+        description: Platform to build
+        type: choice
+        options: [all, android, ios]
+        default: all
+
+concurrency:
+  group: release-production
+  cancel-in-progress: false # never cut a release in half
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: EAS production build
+    needs: ci
+    if: ${{ vars.EAS_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start build on EAS
+        env:
+          PLATFORM: ${{ inputs.platform || 'all' }}
+        # --no-wait: the build runs on EAS servers; follow it on expo.dev
+        run: eas build --platform "$PLATFORM" --profile production --non-interactive --no-wait
+
+      - name: Release summary
+        if: always()
+        run: |
+          {
+            echo "### Production build"
+            echo "- Commit: \`${{ github.sha }}\`"
+            echo "- Triggered by: ${{ github.actor }} (${{ github.event_name }})"
+            echo "- Platform: ${{ inputs.platform || 'all' }}"
+            echo "- Profile: production"
+            echo "- Result: ${{ job.status }}"
+            echo "- Follow the build on https://expo.dev"
+          } >> "$GITHUB_STEP_SUMMARY"
