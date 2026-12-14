@@ -1,7 +1,10 @@
 import {
+  HStack,
   Host,
   ProgressView,
+  RNHostView,
   Button as SwiftButton,
+  Image as SwiftImage,
   Text,
 } from "@expo/ui/swift-ui";
 import {
@@ -9,10 +12,12 @@ import {
   buttonStyle,
   controlSize,
   disabled as disabledModifier,
+  foregroundStyle,
   frame,
   labelStyle,
   tint,
 } from "@expo/ui/swift-ui/modifiers";
+import { Image } from "expo-image";
 import { useColorScheme } from "nativewind";
 import { Platform } from "react-native";
 
@@ -74,12 +79,13 @@ export function Button(props: ButtonProps) {
     variant = "default",
     fullWidth = false,
     loading = false,
+    leading,
   } = props;
 
   const accent =
     variant === "danger"
       ? colors.destructive
-      : variant === "outline"
+      : variant === "outline" || variant === "black"
         ? colors.foreground
         : colors.primary;
 
@@ -90,7 +96,13 @@ export function Button(props: ButtonProps) {
         ? colorScheme === "dark"
           ? colors.background
           : "#FFFFFF"
-        : colors.primaryForeground;
+        : variant === "black"
+          ? colors.background
+          : colors.primaryForeground;
+
+  // The black button inverts in dark mode, so its label colour is set explicitly.
+  const labelColor = variant === "black" ? colors.background : undefined;
+  const labelModifiers = labelColor ? [foregroundStyle(labelColor)] : [];
 
   const modifiers = [
     buttonStyle(variant === "outline" ? styles.regular : styles.prominent),
@@ -99,7 +111,25 @@ export function Button(props: ButtonProps) {
     ...common(),
   ];
 
-  const showChildren = fullWidth || loading;
+  const showChildren = fullWidth || loading || !!leading || !!labelColor;
+  const fill = fullWidth ? [frame({ maxWidth: Infinity })] : [];
+
+  const leadingView = !leading ? null : leading.sfSymbol ? (
+    <SwiftImage
+      systemName={leading.sfSymbol}
+      size={17}
+      color={labelColor ?? spinnerColor}
+    />
+  ) : (
+    <RNHostView matchContents>
+      <Image
+        source={leading.image}
+        contentFit="contain"
+        tintColor={leading.tinted ? (labelColor ?? spinnerColor) : undefined}
+        style={{ width: 18, height: 18 }}
+      />
+    </RNHostView>
+  );
 
   return (
     <Host
@@ -118,14 +148,15 @@ export function Button(props: ButtonProps) {
         >
           {loading ? (
             <ProgressView
-              modifiers={[
-                controlSize("regular"),
-                tint(spinnerColor),
-                ...(fullWidth ? [frame({ maxWidth: Infinity })] : []),
-              ]}
+              modifiers={[controlSize("regular"), tint(spinnerColor), ...fill]}
             />
+          ) : leadingView ? (
+            <HStack spacing={10} modifiers={fill}>
+              {leadingView}
+              <Text modifiers={labelModifiers}>{label}</Text>
+            </HStack>
           ) : (
-            <Text modifiers={[frame({ maxWidth: Infinity })]}>{label}</Text>
+            <Text modifiers={[...fill, ...labelModifiers]}>{label}</Text>
           )}
         </SwiftButton>
       ) : (

@@ -1,6 +1,6 @@
-import type { ComponentType } from "react";
 import { StatusBar } from "expo-status-bar";
 import { useColorScheme } from "nativewind";
+import type { ComponentType } from "react";
 import { Image, Text, useWindowDimensions, View } from "react-native";
 import Animated, {
   interpolate,
@@ -69,7 +69,7 @@ export function OnboardingView() {
       <View className="flex-row items-end justify-center">
         <Image
           source={require("@/assets/images/logo.png")}
-          style={{ width: 22, height: 22, marginBottom: 3 }}
+          // style={{ width: 22, height: 22, marginBottom: 3 }}
           resizeMode="contain"
           accessibilityLabel="SwiftGoma"
         />
@@ -117,7 +117,12 @@ export function OnboardingView() {
 
       <View className="mt-8 items-center">
         <View style={{ width: 200 }}>
-          <Button label={vm.buttonLabel} size="lg" fullWidth onPress={onPress} />
+          <Button
+            label={vm.buttonLabel}
+            size="lg"
+            fullWidth
+            onPress={onPress}
+          />
         </View>
       </View>
     </View>

@@ -38,7 +38,14 @@
           }
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      "@react-native-community/datetimepicker",
+      [
+        "./plugins/with-credential-links",
+        {
+          "domain": "seller.swiftgoma.com"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

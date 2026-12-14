@@ -23,14 +23,16 @@ export default function RootLayout() {
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.background },
+        // Every screen change is a soft fade (duration applies on iOS).
+        animation: "fade",
+        animationDuration: 350,
       }}
     >
       <Stack.Screen name="index" />
-      <Stack.Screen
-        name="onboarding"
-        options={{ animation: "fade", gestureEnabled: false }}
-      />
-      <Stack.Screen name="home" options={{ animation: "fade" }} />
+      <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+      <Stack.Screen name="home" />
+      <Stack.Screen name="login" />
+      <Stack.Screen name="register" />
     </Stack>
   );
 }

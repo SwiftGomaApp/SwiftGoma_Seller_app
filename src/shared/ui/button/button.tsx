@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { SymbolView } from "expo-symbols";
 import { useColorScheme } from "nativewind";
 import { ActivityIndicator, Pressable, Text } from "react-native";
@@ -43,6 +44,10 @@ const variants = {
     box: "bg-destructive active:bg-destructive/90",
     text: "text-white dark:text-background",
   },
+  black: {
+    box: "bg-foreground active:bg-foreground/90",
+    text: "text-background",
+  },
 };
 
 export function Button(props: ButtonProps) {
@@ -82,6 +87,7 @@ export function Button(props: ButtonProps) {
     variant = "default",
     fullWidth = false,
     loading = false,
+    leading,
   } = props;
   const v = variants[variant];
   const indicatorColor =
@@ -91,7 +97,9 @@ export function Button(props: ButtonProps) {
         ? colorScheme === "dark"
           ? colors.background
           : "#FFFFFF"
-        : colors.foreground;
+        : variant === "black"
+          ? colors.background
+          : colors.foreground;
 
   return (
     <Pressable
@@ -106,12 +114,22 @@ export function Button(props: ButtonProps) {
       {loading ? (
         <ActivityIndicator size="small" color={indicatorColor} />
       ) : (
-        <Text
-          numberOfLines={1}
-          className={`font-sans-semibold ${s.text} ${v.text}`}
-        >
-          {label}
-        </Text>
+        <>
+          {leading ? (
+            <Image
+              source={leading.image}
+              contentFit="contain"
+              tintColor={leading.tinted ? indicatorColor : undefined}
+              style={{ width: 18, height: 18, marginRight: 10 }}
+            />
+          ) : null}
+          <Text
+            numberOfLines={1}
+            className={`font-sans-semibold ${s.text} ${v.text}`}
+          >
+            {label}
+          </Text>
+        </>
       )}
     </Pressable>
   );

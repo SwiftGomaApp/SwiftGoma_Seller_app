@@ -105,6 +105,7 @@ export function OtpDialog({
       title={title}
       message={message}
       onRequestClose={loading ? undefined : onCancel}
+      dismissible={false}
       onShow={() => setTimeout(focusInput, Platform.OS === "android" ? 150 : 0)}
       buttons={[
         {

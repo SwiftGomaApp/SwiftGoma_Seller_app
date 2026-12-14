@@ -14,11 +14,23 @@ import {
   textInputAutocapitalization,
   tint,
 } from "@expo/ui/swift-ui/modifiers";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { useThemeColors } from "@/core/theme";
+import { useResendCooldown } from "@/shared/hooks/use-resend-cooldown";
 
 import type { OtpPromptProps } from "./otp-prompt.types";
+
+const RESEND_COOLDOWN_SECONDS = 30;
+/** How long to wait for the button press that closed the alert to arrive. */
+const CLOSE_SETTLE_MS = 80;
+/** Pause before showing the alert again after a resend. */
+const REOPEN_MS = 350;
+
+type NativeOtpAlertProps = OtpPromptProps & {
+  cooldown: number;
+  onResendPress?: () => void;
+};
 
 export function OtpPrompt(props: OtpPromptProps) {
   const [openCount, setOpenCount] = useState(0);
@@ -28,7 +40,47 @@ export function OtpPrompt(props: OtpPromptProps) {
     if (props.visible) setOpenCount((n) => n + 1);
   }
 
-  return <NativeOtpAlert key={openCount} {...props} />;
+  const [cooldown, restartCooldown] = useResendCooldown(
+    props.visible,
+    RESEND_COOLDOWN_SECONDS,
+  );
+  const resendingRef = useRef(false);
+
+  // Every iOS alert button closes the alert. After "resend", show it again
+  // instead of telling the parent it was closed.
+  const handleVisibleChange = (next: boolean) => {
+    if (next) {
+      props.onVisibleChange(true);
+      return;
+    }
+    setTimeout(() => {
+      if (resendingRef.current) {
+        resendingRef.current = false;
+        setTimeout(() => setOpenCount((n) => n + 1), REOPEN_MS);
+        return;
+      }
+      props.onVisibleChange(false);
+    }, CLOSE_SETTLE_MS);
+  };
+
+  const { onResend } = props;
+  const onResendPress = onResend
+    ? () => {
+        resendingRef.current = true;
+        restartCooldown();
+        onResend();
+      }
+    : undefined;
+
+  return (
+    <NativeOtpAlert
+      key={openCount}
+      {...props}
+      onVisibleChange={handleVisibleChange}
+      cooldown={cooldown}
+      onResendPress={onResendPress}
+    />
+  );
 }
 
 function NativeOtpAlert({
@@ -44,7 +96,10 @@ function NativeOtpAlert({
   placeholder,
   alternateLabel,
   onAlternate,
-}: OtpPromptProps) {
+  resendLabel,
+  cooldown,
+  onResendPress,
+}: NativeOtpAlertProps) {
   const colors = useThemeColors();
   const codeState = useNativeState("");
   const [code, setCode] = useState("");
@@ -88,6 +143,15 @@ function NativeOtpAlert({
           />
           {alternateLabel && onAlternate ? (
             <SwiftButton label={alternateLabel} onPress={onAlternate} />
+          ) : null}
+          {resendLabel && onResendPress ? (
+            <SwiftButton
+              label={
+                cooldown > 0 ? `${resendLabel} (${cooldown}s)` : resendLabel
+              }
+              onPress={onResendPress}
+              modifiers={[disabledModifier(cooldown > 0)]}
+            />
           ) : null}
           <SwiftButton
             label="Annuler"

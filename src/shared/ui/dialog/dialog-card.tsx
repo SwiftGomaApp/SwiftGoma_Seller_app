@@ -14,6 +14,8 @@ import type { DialogFrameProps } from "./dialog.types";
 
 const isIos = Platform.OS === "ios";
 
+function ignoreClose() {}
+
 export function DialogCard({
   visible,
   title,
@@ -22,7 +24,9 @@ export function DialogCard({
   onRequestClose,
   onShow,
   children,
+  dismissible = true,
 }: DialogFrameProps) {
+  const close = dismissible ? onRequestClose : undefined;
   const [cardHeight, setCardHeight] = useState(0);
   const onCardLayout = (event: LayoutChangeEvent) =>
     setCardHeight(event.nativeEvent.layout.height);
@@ -33,13 +37,13 @@ export function DialogCard({
       transparent
       animationType="fade"
       statusBarTranslucent
-      onRequestClose={onRequestClose}
+      onRequestClose={close ?? ignoreClose}
       onShow={onShow}
     >
       <Pressable
         accessibilityRole="none"
         className="flex-1 items-center justify-center bg-black/50 px-[32px]"
-        onPress={onRequestClose}
+        onPress={close}
       >
         <KeyboardAvoidingView
           behavior={isIos ? "padding" : undefined}
