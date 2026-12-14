@@ -33,7 +33,6 @@ const PRODUCTS = [
   },
 ] as const;
 
-/** Slide 1: a shop card and its product list. */
 export function ShopIllustration() {
   const colors = useThemeColors();
   const tint = withAlpha(colors.primary, 0.12);
@@ -52,7 +51,6 @@ export function ShopIllustration() {
       <Sparkle color={colors.primary} style={{ left: 20, top: 226 }} />
       <Sparkle color={colors.primary} style={{ left: 284, top: 86 }} />
 
-      {/* Shop card */}
       <Card style={{ left: 14, top: 36, width: 172, padding: 12 }}>
         <View className="flex-row items-center gap-[10px]">
           <IconTile
@@ -88,7 +86,6 @@ export function ShopIllustration() {
         </View>
       </Card>
 
-      {/* Product list */}
       <Card raised style={{ left: 108, top: 118, width: 198, padding: 6 }}>
         {PRODUCTS.map((p, i) => (
           <View
@@ -118,7 +115,6 @@ export function ShopIllustration() {
         ))}
       </Card>
 
-      {/* New order bell */}
       <Card
         style={{
           left: 214,
@@ -146,7 +142,6 @@ export function ShopIllustration() {
         </View>
       </Card>
 
-      {/* "Published" pill */}
       <View
         className="absolute flex-row items-center gap-1 rounded-full bg-primary px-[10px] py-[5px]"
         style={{

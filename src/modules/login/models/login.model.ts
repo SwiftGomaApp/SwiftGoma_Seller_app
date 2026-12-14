@@ -1,5 +1,6 @@
-/** "code": we email a one-time code. "password": email + password. */
 export type EmailLoginMode = "code" | "password";
+
+export const PASSWORD_LOGIN_ENABLED = false;
 
 export const loginContent = {
   title: "Se connecter",
@@ -38,6 +39,10 @@ export const loginContent = {
     message: (email: string) =>
       `Saisissez le code à 6 chiffres envoyé à ${email}.`,
     resend: "Renvoyer le code",
+  },
+  loading: {
+    sendingCode: "Envoi du code…",
+    verifying: "Connexion…",
   },
 };
 

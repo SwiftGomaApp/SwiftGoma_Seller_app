@@ -1,4 +1,3 @@
-/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
@@ -53,7 +52,6 @@ module.exports = {
         "3xl": "22px",
         "4xl": "26px",
       },
-      // Font names must match the keys loaded in src/core/theme/fonts.ts
       fontFamily: {
         sans: "Geist_400Regular",
         "sans-medium": "Geist_500Medium",

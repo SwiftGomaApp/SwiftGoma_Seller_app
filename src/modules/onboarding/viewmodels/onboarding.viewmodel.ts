@@ -24,7 +24,7 @@ export function useOnboardingViewModel(): OnboardingViewState {
 
   const finish = useCallback(() => {
     markOnboardingSeen();
-    router.replace("/home");
+    router.replace("/login");
   }, [router]);
 
   return {

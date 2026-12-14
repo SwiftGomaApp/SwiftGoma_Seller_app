@@ -9,14 +9,14 @@ import { FitContentSheet, SheetHeader } from "@/shared/ui/sheet";
 
 import type { EmailLoginMode, loginContent } from "../../models/login.model";
 
-/** Close estimate of the content height, refined once it is measured. */
-const ESTIMATED_CONTENT_HEIGHT = 330;
+const ESTIMATED_CONTENT_HEIGHT = 300;
 
 type LoginSheetProps = {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   content: (typeof loginContent)["sheet"];
   mode: EmailLoginMode;
+  showModeSwitch: boolean;
   onToggleMode: () => void;
   email: string;
   onEmailChange: (email: string) => void;
@@ -29,12 +29,12 @@ type LoginSheetProps = {
   onSubmit: () => void;
 };
 
-/** Email login: by default we send a code; a link switches to email + password. */
 export function LoginSheet({
   isOpen,
   onOpenChange,
   content,
   mode,
+  showModeSwitch,
   onToggleMode,
   email,
   onEmailChange,
@@ -82,8 +82,6 @@ export function LoginSheet({
           keyboardType="email-address"
           autoCapitalize="none"
           autoCorrect={false}
-          // "username" is the hint iCloud Keychain and Google Password
-          // Manager use to fill the saved login for seller.swiftgoma.com.
           autoComplete="username"
           textContentType="username"
           importantForAutofill="yes"
@@ -164,16 +162,18 @@ export function LoginSheet({
         style={{ marginTop: 24 }}
       />
 
-      <Pressable
-        onPress={onToggleMode}
-        accessibilityRole="button"
-        hitSlop={8}
-        className="mt-4 items-center"
-      >
-        <Text className="font-sans-semibold text-[14px] text-primary">
-          {content.switchTo[mode]}
-        </Text>
-      </Pressable>
+      {showModeSwitch ? (
+        <Pressable
+          onPress={onToggleMode}
+          accessibilityRole="button"
+          hitSlop={8}
+          className="mt-4 items-center"
+        >
+          <Text className="font-sans-semibold text-[14px] text-primary">
+            {content.switchTo[mode]}
+          </Text>
+        </Pressable>
+      ) : null}
     </FitContentSheet>
   );
 }

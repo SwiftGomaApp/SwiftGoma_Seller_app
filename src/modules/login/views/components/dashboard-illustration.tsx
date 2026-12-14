@@ -29,7 +29,6 @@ const ORDERS = [
   },
 ] as const;
 
-/** A phone showing the shop's dashboard, unlocked. */
 export function DashboardIllustration() {
   const colors = useThemeColors();
   const tint = withAlpha(colors.primary, 0.12);
@@ -58,7 +57,6 @@ export function DashboardIllustration() {
       <Sparkle color={colors.primary} style={{ left: 22, top: 70 }} />
       <Sparkle color={colors.primary} style={{ left: 276, top: 232 }} />
 
-      {/* Phone */}
       <View
         className="absolute rounded-[28px] border-[3px] border-foreground bg-card"
         style={{
@@ -70,7 +68,6 @@ export function DashboardIllustration() {
           boxShadow: "0px 16px 34px rgba(12, 10, 9, 0.16)",
         }}
       >
-        {/* Notch */}
         <View className="mb-[10px] h-[5px] w-[38px] self-center rounded-full bg-foreground" />
 
         <Text className="font-sans text-[8.5px] text-muted-foreground">
@@ -80,7 +77,6 @@ export function DashboardIllustration() {
           Chez Amani
         </Text>
 
-        {/* Sales card */}
         <View className="mt-2 rounded-xl bg-primary p-2">
           <Text className="font-sans text-[8px] text-primary-foreground opacity-80">
             Ventes du jour
@@ -107,7 +103,6 @@ export function DashboardIllustration() {
           </View>
         </View>
 
-        {/* Latest orders */}
         <Text className="mb-1 mt-3 font-sans-semibold text-[9px] text-foreground">
           Dernières commandes
         </Text>
@@ -136,7 +131,6 @@ export function DashboardIllustration() {
         ))}
       </View>
 
-      {/* Unlocked badge */}
       <View
         className="absolute items-center justify-center rounded-full bg-primary"
         style={{
@@ -157,7 +151,6 @@ export function DashboardIllustration() {
         />
       </View>
 
-      {/* New order chip */}
       <Card
         raised
         style={{
@@ -185,7 +178,6 @@ export function DashboardIllustration() {
         </Text>
       </Card>
 
-      {/* Rating chip */}
       <Card
         style={{
           left: 218,

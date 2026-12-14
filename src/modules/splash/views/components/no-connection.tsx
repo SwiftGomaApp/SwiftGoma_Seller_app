@@ -1,13 +1,12 @@
-import { useThemeColors } from "@/core/theme";
-import { Image } from "expo-image";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import type { ReactNode } from "react";
+import { Text, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const ILLUSTRATION_WIDTH = 200;
-const ILLUSTRATION_HEIGHT = Math.round((ILLUSTRATION_WIDTH * 775) / 960);
+import { Button } from "@/shared/ui/button";
 
 type NoConnectionProps = {
+  illustration: ReactNode;
   title: string;
   message: string;
   retryLabel: string;
@@ -16,6 +15,7 @@ type NoConnectionProps = {
 };
 
 export function NoConnection({
+  illustration,
   title,
   message,
   retryLabel,
@@ -23,7 +23,6 @@ export function NoConnection({
   onRetry,
 }: NoConnectionProps) {
   const insets = useSafeAreaInsets();
-  const colors = useThemeColors();
 
   return (
     <Animated.View entering={FadeIn.duration(250)} style={{ flex: 1 }}>
@@ -32,15 +31,14 @@ export function NoConnection({
         style={{ paddingTop: insets.top, paddingBottom: insets.bottom + 16 }}
       >
         <View className="flex-1 items-center justify-center px-2">
-          <Image
-            source={require("@/assets/images/server-down.svg")}
-            contentFit="contain"
-            accessible={false}
-            style={{ width: ILLUSTRATION_WIDTH, height: ILLUSTRATION_HEIGHT }}
-          />
+          <View
+            style={{ width: "100%", maxWidth: 300, aspectRatio: 320 / 300 }}
+          >
+            {illustration}
+          </View>
           <Text
             accessibilityRole="header"
-            className="mt-8 text-center font-sans-semibold text-[18px] text-foreground"
+            className="mt-6 text-center font-sans-semibold text-[18px] text-foreground"
           >
             {title}
           </Text>
@@ -49,22 +47,14 @@ export function NoConnection({
           </Text>
         </View>
 
-        <Pressable
-          onPress={onRetry}
+        <Button
+          label={retryLabel}
+          size="lg"
+          fullWidth
+          loading={retrying}
           disabled={retrying}
-          accessibilityRole="button"
-          accessibilityLabel={retryLabel}
-          accessibilityState={{ busy: retrying, disabled: retrying }}
-          className="h-[56px] items-center justify-center rounded-full bg-primary active:opacity-80"
-        >
-          {retrying ? (
-            <ActivityIndicator color={colors.primaryForeground} />
-          ) : (
-            <Text className="font-sans-semibold text-[16px] text-primary-foreground">
-              {retryLabel}
-            </Text>
-          )}
-        </Pressable>
+          onPress={onRetry}
+        />
       </View>
     </Animated.View>
   );

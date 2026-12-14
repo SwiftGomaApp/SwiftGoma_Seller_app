@@ -45,7 +45,8 @@
         {
           "domain": "seller.swiftgoma.com"
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

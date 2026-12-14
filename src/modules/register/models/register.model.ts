@@ -1,6 +1,5 @@
 export type SignUpMethod = "email" | "google" | "apple";
 
-/** Minimum age to open a seller account (SwiftGoma doc: 18 for every role). */
 export const MIN_AGE = 18;
 
 export const registerContent = {
@@ -45,6 +44,10 @@ export const registerContent = {
     message: (email: string) =>
       `Saisissez le code à 6 chiffres envoyé à ${email}.`,
   },
+  loading: {
+    creating: "Création du compte…",
+    verifying: "Vérification de l’e-mail…",
+  },
 };
 
 export function isValidName(name: string): boolean {
@@ -65,7 +68,12 @@ export function isOldEnough(birthDate: Date): boolean {
   return ageOn(birthDate) >= MIN_AGE;
 }
 
-/** Where the date picker starts when nothing is chosen yet. */
 export function defaultBirthDate(today: Date = new Date()): Date {
   return new Date(today.getFullYear() - 25, 0, 1);
+}
+
+export function toIsoDate(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
 }

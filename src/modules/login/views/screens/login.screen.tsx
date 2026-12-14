@@ -1,5 +1,6 @@
 import { AuthScreen } from "@/shared/ui/auth";
 import { OtpPrompt } from "@/shared/ui/dialog";
+import { LoadingScreen } from "@/shared/ui/loading-screen";
 
 import { useLoginViewModel } from "../../viewmodels/login.viewmodel";
 import { DashboardIllustration } from "../components/dashboard-illustration";
@@ -27,6 +28,7 @@ export function LoginView() {
         onOpenChange={vm.setSheetOpen}
         content={content.sheet}
         mode={vm.mode}
+        showModeSwitch={vm.canUsePassword}
         onToggleMode={vm.toggleMode}
         email={vm.email}
         onEmailChange={vm.setEmail}
@@ -44,11 +46,14 @@ export function LoginView() {
         onVisibleChange={vm.setOtpOpen}
         title={content.code.title}
         message={content.code.message(vm.email.trim())}
-        loading={false}
+        loading={vm.isVerifying}
+        error={vm.otpError}
         onVerify={vm.verifyCode}
         onResend={vm.resendCode}
         resendLabel={content.code.resend}
       />
+
+      {vm.isBusy ? <LoadingScreen overlay label={vm.busyLabel} /> : null}
     </AuthScreen>
   );
 }

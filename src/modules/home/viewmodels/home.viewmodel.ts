@@ -1,14 +1,35 @@
-import { useRouter } from "expo-router";
-import { useCallback } from "react";
+import { useAuth } from "@swiftgomaapp/client/react";
+import { useCallback, useState } from "react";
 
-import { homeContent } from "../models/home.model";
+import { client } from "@/core/api";
+import { LOADING_MIN_MS } from "@/shared/ui/loading-screen";
+import { wait } from "@/shared/utils/wait";
+
+import { homeContent, initials } from "../models/home.model";
 
 export function useHomeViewModel() {
-  const router = useRouter();
+  const { user } = useAuth();
+  const [isLoggingOut, setLoggingOut] = useState(false);
+  const [isLogoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
 
-  const goToLogin = useCallback(() => {
-    router.push("/login");
-  }, [router]);
+  const askLogout = useCallback(() => setLogoutConfirmOpen(true), []);
+  const cancelLogout = useCallback(() => setLogoutConfirmOpen(false), []);
 
-  return { loginLabel: homeContent.loginLabel, goToLogin };
+  const logout = useCallback(async () => {
+    setLogoutConfirmOpen(false);
+    setLoggingOut(true);
+    await wait(LOADING_MIN_MS);
+    await client.auth.logout();
+  }, []);
+
+  return {
+    content: homeContent,
+    user,
+    initials: user ? initials(user.name) : "",
+    askLogout,
+    cancelLogout,
+    logout,
+    isLoggingOut,
+    isLogoutConfirmOpen,
+  };
 }

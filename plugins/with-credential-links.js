@@ -1,8 +1,3 @@
-// Links the app to the seller website so iCloud Keychain and Google Password
-// Manager offer and save the same logins in the app and on the site.
-// The website must serve the matching files (see .github/CONTRIBUTING.md):
-//   https://<domain>/.well-known/apple-app-site-association
-//   https://<domain>/.well-known/assetlinks.json
 const {
   AndroidConfig,
   withAndroidManifest,

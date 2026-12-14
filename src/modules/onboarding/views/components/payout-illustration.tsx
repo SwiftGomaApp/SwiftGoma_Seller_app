@@ -12,7 +12,6 @@ import {
   withAlpha,
 } from "./illustration-parts";
 
-/** Slide 3: the balance and the mobile money payouts. */
 export function PayoutIllustration() {
   const colors = useThemeColors();
 
@@ -30,7 +29,6 @@ export function PayoutIllustration() {
       <Sparkle color={colors.primary} style={{ left: 290, top: 40 }} />
       <Sparkle color={colors.primary} style={{ left: 14, top: 268 }} />
 
-      {/* Balance */}
       <Card style={{ left: 46, top: 8, width: 228, padding: 12 }}>
         <View className="flex-row items-center justify-between">
           <View>
@@ -83,7 +81,6 @@ export function PayoutIllustration() {
         amount="+ 18 000 FC"
       />
 
-      {/* Tilted tag */}
       <View
         className="absolute flex-row items-center gap-1 rounded-full border border-border bg-card px-2 py-[3px]"
         style={{ left: 14, top: 88, transform: [{ rotate: "-10deg" }] }}

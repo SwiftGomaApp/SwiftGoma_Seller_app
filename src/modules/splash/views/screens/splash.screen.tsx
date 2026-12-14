@@ -14,6 +14,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SPLASH_ANIMATION_MS } from "../../models/splash.model";
 import { useSplashViewModel } from "../../viewmodels/splash.viewmodel";
 import { NoConnection } from "../components/no-connection";
+import { OfflineIllustration } from "../components/offline-illustration";
+import { ServerDownIllustration } from "../components/server-down-illustration";
 import { Wordmark } from "../components/wordmark";
 
 const EASE_OUT = Easing.bezier(0.0, 0.0, 0.58, 1.0);
@@ -87,14 +89,20 @@ export function SplashView() {
     opacity: taglineOpacity.get(),
   }));
 
-  if (vm.status === "offline") {
+  if (vm.status === "offline" || vm.status === "server-down") {
+    const isOffline = vm.status === "offline";
+    const content = isOffline ? vm.offline : vm.serverDown;
     return (
       <>
         <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
         <NoConnection
-          title={vm.offline.title}
-          message={vm.offline.message}
-          retryLabel={vm.offline.retry}
+          key={vm.status}
+          illustration={
+            isOffline ? <OfflineIllustration /> : <ServerDownIllustration />
+          }
+          title={content.title}
+          message={content.message}
+          retryLabel={content.retry}
           retrying={vm.retrying}
           onRetry={vm.retry}
         />

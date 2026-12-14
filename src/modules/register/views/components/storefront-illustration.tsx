@@ -15,7 +15,6 @@ const SHOP_WIDTH = 136;
 const STRIPES = 6;
 const STRIPE = (SHOP_WIDTH + 16) / STRIPES;
 
-/** A small shop with a striped awning, an order coming in and a payout. */
 export function StorefrontIllustration() {
   const colors = useThemeColors();
 
@@ -43,7 +42,6 @@ export function StorefrontIllustration() {
       <Sparkle color={colors.primary} style={{ left: 270, top: 60 }} />
       <Sparkle color={colors.primary} style={{ left: 30, top: 236 }} />
 
-      {/* Sign */}
       <View
         className="absolute items-center justify-center rounded-md bg-foreground"
         style={{ left: 120, top: 58, width: 80, height: 22 }}
@@ -53,7 +51,6 @@ export function StorefrontIllustration() {
         </Text>
       </View>
 
-      {/* Shop body */}
       <View
         className="absolute rounded-b-2xl border border-border bg-card"
         style={{
@@ -64,7 +61,6 @@ export function StorefrontIllustration() {
           boxShadow: "0px 12px 28px rgba(12, 10, 9, 0.10)",
         }}
       >
-        {/* Door */}
         <View
           className="absolute items-center rounded-t-lg bg-muted"
           style={{ left: 18, bottom: 0, width: 36, height: 62 }}
@@ -82,7 +78,6 @@ export function StorefrontIllustration() {
             style={{ right: 6, top: 32, width: 4, height: 4 }}
           />
         </View>
-        {/* Window with goods */}
         <View
           className="absolute flex-row items-end justify-center gap-[6px] rounded-lg pb-[6px]"
           style={{
@@ -108,7 +103,6 @@ export function StorefrontIllustration() {
         </View>
       </View>
 
-      {/* Awning stripes */}
       <View
         className="absolute flex-row overflow-hidden rounded-t-lg"
         style={{ left: SHOP_LEFT - 8, top: 84, width: SHOP_WIDTH + 16 }}
@@ -124,7 +118,6 @@ export function StorefrontIllustration() {
           />
         ))}
       </View>
-      {/* Awning scallops */}
       <View
         className="absolute flex-row"
         style={{ left: SHOP_LEFT - 8, top: 110 }}
@@ -146,13 +139,11 @@ export function StorefrontIllustration() {
         ))}
       </View>
 
-      {/* Ground */}
       <View
         className="absolute rounded-full bg-border"
         style={{ left: 60, top: 230, width: 200, height: 2 }}
       />
 
-      {/* Order coming in */}
       <Card
         raised
         style={{
@@ -180,7 +171,6 @@ export function StorefrontIllustration() {
         </Text>
       </Card>
 
-      {/* Payout */}
       <Card
         style={{
           left: 214,
@@ -207,7 +197,6 @@ export function StorefrontIllustration() {
         </View>
       </Card>
 
-      {/* Notification */}
       <Card
         style={{
           left: 44,

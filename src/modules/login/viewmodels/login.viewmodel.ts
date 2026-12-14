@@ -1,12 +1,18 @@
 import { useRouter } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
+import { Alert } from "react-native";
 
+import { client } from "@/core/api";
+import { LOADING_MIN_MS } from "@/shared/ui/loading-screen";
 import { SHEET_CLOSE_MS } from "@/shared/ui/sheet";
+import { getErrorMessage } from "@/shared/utils/api-error";
 import { isValidEmail } from "@/shared/utils/validation";
+import { wait } from "@/shared/utils/wait";
 
 import {
   isValidPassword,
   loginContent,
+  PASSWORD_LOGIN_ENABLED,
   type EmailLoginMode,
 } from "../models/login.model";
 
@@ -17,15 +23,10 @@ export function useLoginViewModel() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [isSending, setSending] = useState(false);
   const [isOtpOpen, setOtpOpen] = useState(false);
-  const otpTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(
-    () => () => {
-      if (otpTimer.current) clearTimeout(otpTimer.current);
-    },
-    [],
-  );
+  const [isVerifying, setVerifying] = useState(false);
+  const [otpError, setOtpError] = useState<string | null>(null);
 
   const toggleMode = useCallback(() => {
     setMode((m) => (m === "code" ? "password" : "code"));
@@ -34,36 +35,67 @@ export function useLoginViewModel() {
   }, []);
 
   const canSubmit =
-    isValidEmail(email) && (mode === "code" || isValidPassword(password));
+    isValidEmail(email) &&
+    (mode === "code" || isValidPassword(password)) &&
+    !isSending;
 
-  const submit = useCallback(() => {
+  const submit = useCallback(async () => {
     if (!canSubmit) return;
-    setSheetOpen(false);
-    // No server yet: sending the code and checking the password come later.
-    if (mode === "code") {
-      otpTimer.current = setTimeout(() => setOtpOpen(true), SHEET_CLOSE_MS);
+    if (mode === "password") {
+      setSheetOpen(false);
+      return;
     }
-  }, [canSubmit, mode]);
+    setSheetOpen(false);
+    setSending(true);
+    const shownLongEnough = wait(Math.max(SHEET_CLOSE_MS, LOADING_MIN_MS));
+    try {
+      await client.auth.requestLoginCode({ email: email.trim() });
+      await shownLongEnough;
+      setOtpError(null);
+      setOtpOpen(true);
+    } catch (error) {
+      await shownLongEnough;
+      Alert.alert(getErrorMessage(error));
+    } finally {
+      setSending(false);
+    }
+  }, [canSubmit, mode, email]);
 
-  const verifyCode = useCallback((_code: string) => {
-    // No server yet: any 6-digit code is accepted.
-    setOtpOpen(false);
-  }, []);
+  const verifyCode = useCallback(
+    async (code: string) => {
+      setVerifying(true);
+      setOtpError(null);
+      const shownLongEnough = wait(LOADING_MIN_MS);
+      try {
+        await client.auth.verifyLoginCode({ email: email.trim(), code });
+        await shownLongEnough;
+        setOtpOpen(false);
+        router.replace("/home");
+      } catch (error) {
+        await shownLongEnough;
+        setOtpError(getErrorMessage(error));
+        setVerifying(false);
+      }
+    },
+    [email, router],
+  );
 
-  const resendCode = useCallback(() => {
-    // No server yet: sending the code again comes later.
-  }, []);
+  const resendCode = useCallback(async () => {
+    setOtpError(null);
+    try {
+      await client.auth.requestLoginCode({ email: email.trim() });
+    } catch (error) {
+      setOtpError(getErrorMessage(error));
+    }
+  }, [email]);
 
   const signInWithGoogle = useCallback(() => {
-    // Google sign-in comes with the server.
   }, []);
 
   const signInWithApple = useCallback(() => {
-    // Apple sign-in comes with the server.
   }, []);
 
   const forgotPassword = useCallback(() => {
-    // Password reset comes with the server.
   }, []);
 
   const goToRegister = useCallback(() => {
@@ -76,6 +108,7 @@ export function useLoginViewModel() {
     setSheetOpen,
     openSheet: () => setSheetOpen(true),
     mode,
+    canUsePassword: PASSWORD_LOGIN_ENABLED,
     toggleMode,
     email,
     setEmail,
@@ -87,6 +120,12 @@ export function useLoginViewModel() {
     submit,
     isOtpOpen,
     setOtpOpen,
+    isVerifying,
+    isBusy: isSending || isVerifying,
+    busyLabel: isVerifying
+      ? loginContent.loading.verifying
+      : loginContent.loading.sendingCode,
+    otpError,
     verifyCode,
     resendCode,
     signInWithGoogle,

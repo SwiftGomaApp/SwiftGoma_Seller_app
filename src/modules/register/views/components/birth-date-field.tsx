@@ -13,7 +13,6 @@ type BirthDateFieldProps = {
   placeholder: string;
   value: Date | null;
   onChange: (date: Date) => void;
-  /** Date shown when the picker opens and nothing is chosen yet. */
   defaultDate: Date;
   maximumDate: Date;
   error?: string | null;
@@ -27,10 +26,6 @@ function formatDate(date: Date): string {
   });
 }
 
-/**
- * Android: opens the system date dialog.
- * iOS: shows the native date wheel under the field.
- */
 export function BirthDateField({
   label,
   placeholder,
@@ -73,7 +68,7 @@ export function BirthDateField({
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityValue={{ text: value ? formatDate(value) : placeholder }}
-        className="h-[50px] flex-row items-center justify-between rounded-2xl border bg-muted px-4"
+        className="h-[50px] flex-row items-center justify-between rounded-full border bg-muted px-5"
         style={{ borderColor: error ? colors.destructive : colors.border }}
       >
         <Text

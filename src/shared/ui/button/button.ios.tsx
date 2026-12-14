@@ -100,7 +100,6 @@ export function Button(props: ButtonProps) {
           ? colors.background
           : colors.primaryForeground;
 
-  // The black button inverts in dark mode, so its label colour is set explicitly.
   const labelColor = variant === "black" ? colors.background : undefined;
   const labelModifiers = labelColor ? [foregroundStyle(labelColor)] : [];
 

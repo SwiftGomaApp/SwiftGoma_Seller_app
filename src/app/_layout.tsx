@@ -1,8 +1,11 @@
-import { appFonts, useThemeColors } from "@/core/theme";
+import { SwiftGomaProvider } from "@swiftgomaapp/client/react";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+
+import { client } from "@/core/api";
+import { appFonts, useThemeColors } from "@/core/theme";
 import "../../global.css";
 
 SplashScreen.preventAutoHideAsync();
@@ -19,20 +22,21 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors.background },
-        // Every screen change is a soft fade (duration applies on iOS).
-        animation: "fade",
-        animationDuration: 350,
-      }}
-    >
-      <Stack.Screen name="index" />
-      <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
-      <Stack.Screen name="home" />
-      <Stack.Screen name="login" />
-      <Stack.Screen name="register" />
-    </Stack>
+    <SwiftGomaProvider client={client}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.background },
+          animation: "fade",
+          animationDuration: 350,
+        }}
+      >
+        <Stack.Screen name="index" />
+        <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="home" />
+        <Stack.Screen name="login" />
+        <Stack.Screen name="register" />
+      </Stack>
+    </SwiftGomaProvider>
   );
 }

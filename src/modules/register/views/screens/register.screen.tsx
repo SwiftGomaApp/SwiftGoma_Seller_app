@@ -1,5 +1,6 @@
 import { AuthScreen } from "@/shared/ui/auth";
 import { OtpPrompt } from "@/shared/ui/dialog";
+import { LoadingScreen } from "@/shared/ui/loading-screen";
 
 import { useRegisterViewModel } from "../../viewmodels/register.viewmodel";
 import { SignUpSheet } from "../components/signup-sheet";
@@ -45,11 +46,14 @@ export function RegisterView() {
         onVisibleChange={vm.setOtpOpen}
         title={content.verifyEmail.title}
         message={content.verifyEmail.message(vm.email.trim())}
-        loading={false}
+        loading={vm.isVerifying}
+        error={vm.otpError}
         onVerify={vm.verifyEmailCode}
         onResend={vm.resendEmailCode}
         resendLabel={content.verifyEmail.resend}
       />
+
+      {vm.isBusy ? <LoadingScreen overlay label={vm.busyLabel} /> : null}
     </AuthScreen>
   );
 }

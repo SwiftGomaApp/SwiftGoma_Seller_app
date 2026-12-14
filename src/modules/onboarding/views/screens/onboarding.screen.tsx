@@ -69,7 +69,7 @@ export function OnboardingView() {
       <View className="flex-row items-end justify-center">
         <Image
           source={require("@/assets/images/logo.png")}
-          // style={{ width: 22, height: 22, marginBottom: 3 }}
+          style={{ width: 22, height: 22, marginBottom: 3 }}
           resizeMode="contain"
           accessibilityLabel="SwiftGoma"
         />

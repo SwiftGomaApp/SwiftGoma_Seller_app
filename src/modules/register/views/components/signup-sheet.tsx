@@ -15,7 +15,6 @@ import {
 import { BirthDateField } from "./birth-date-field";
 import { TermsCheckbox } from "./terms-checkbox";
 
-/** Close estimate of the content height, refined once it is measured. */
 const ESTIMATED_CONTENT_HEIGHT = 500;
 
 type SignUpSheetProps = {
@@ -36,7 +35,6 @@ type SignUpSheetProps = {
   onSubmit: () => void;
 };
 
-/** Email sign-up asks for name and email; every method asks for birth date and terms. */
 export function SignUpSheet({
   isOpen,
   onOpenChange,

@@ -14,13 +14,9 @@ type ButtonBaseProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** A logo or icon shown before the label. */
 export type ButtonLeading = {
-  /** Image asset, e.g. require("@/assets/images/google.svg"). */
   image: number;
-  /** iOS only: an SF Symbol used instead of the image. */
   sfSymbol?: ButtonIcon["ios"];
-  /** Colour the image like the label (for one-colour logos). */
   tinted?: boolean;
 };
 

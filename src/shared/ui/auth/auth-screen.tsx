@@ -7,7 +7,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getAppFooterLabel } from "@/core/app";
 import { Button } from "@/shared/ui/button";
 
-/** Keeps the drawing small so the title and buttons stay the focus. */
 const ILLUSTRATION_MAX_WIDTH = 290;
 
 type AuthScreenProps = {
@@ -18,15 +17,12 @@ type AuthScreenProps = {
   onGoogle: () => void;
   onApple: () => void;
   onEmail: () => void;
-  /** "Déjà un compte ? " + "Se connecter" */
   switchPrompt: string;
   switchLabel: string;
   onSwitch: () => void;
-  /** Sheets and dialogs of the screen. */
   children?: ReactNode;
 };
 
-/** Shared layout of the login and sign-up screens. */
 export function AuthScreen({
   illustration,
   title,

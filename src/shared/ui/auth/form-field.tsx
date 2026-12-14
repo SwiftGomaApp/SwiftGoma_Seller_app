@@ -12,7 +12,6 @@ import { useThemeColors } from "@/core/theme";
 type FormFieldProps = TextInputProps & {
   label: string;
   inputRef?: Ref<TextInputInstance>;
-  /** Shown inside the field on the right, e.g. a show-password button. */
   trailing?: ReactNode;
 };
 
@@ -35,10 +34,10 @@ export function FormField({
           accessibilityLabel={label}
           placeholderTextColor={colors.mutedForeground}
           selectionColor={colors.primary}
-          className={`h-[50px] rounded-2xl border border-border bg-muted px-4 font-sans text-[15px] text-foreground ${trailing ? "pr-12" : ""}`}
+          className={`h-[50px] rounded-full border border-border bg-muted px-5 font-sans text-[15px] text-foreground ${trailing ? "pr-12" : ""}`}
           {...input}
         />
-        {trailing ? <View className="absolute right-2">{trailing}</View> : null}
+        {trailing ? <View className="absolute right-3">{trailing}</View> : null}
       </View>
     </View>
   );

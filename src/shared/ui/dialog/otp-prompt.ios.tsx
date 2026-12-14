@@ -22,9 +22,7 @@ import { useResendCooldown } from "@/shared/hooks/use-resend-cooldown";
 import type { OtpPromptProps } from "./otp-prompt.types";
 
 const RESEND_COOLDOWN_SECONDS = 30;
-/** How long to wait for the button press that closed the alert to arrive. */
 const CLOSE_SETTLE_MS = 80;
-/** Pause before showing the alert again after a resend. */
 const REOPEN_MS = 350;
 
 type NativeOtpAlertProps = OtpPromptProps & {
@@ -40,14 +38,23 @@ export function OtpPrompt(props: OtpPromptProps) {
     if (props.visible) setOpenCount((n) => n + 1);
   }
 
+  const [awaitingResult, setAwaitingResult] = useState(false);
+  const [wasLoading, setWasLoading] = useState(props.loading);
+  if (props.loading !== wasLoading) {
+    setWasLoading(props.loading);
+    if (!props.loading && awaitingResult) {
+      setAwaitingResult(false);
+      if (props.visible) setOpenCount((n) => n + 1);
+    }
+  }
+
   const [cooldown, restartCooldown] = useResendCooldown(
     props.visible,
     RESEND_COOLDOWN_SECONDS,
   );
   const resendingRef = useRef(false);
+  const verifyingRef = useRef(false);
 
-  // Every iOS alert button closes the alert. After "resend", show it again
-  // instead of telling the parent it was closed.
   const handleVisibleChange = (next: boolean) => {
     if (next) {
       props.onVisibleChange(true);
@@ -59,11 +66,15 @@ export function OtpPrompt(props: OtpPromptProps) {
         setTimeout(() => setOpenCount((n) => n + 1), REOPEN_MS);
         return;
       }
+      if (verifyingRef.current) {
+        verifyingRef.current = false;
+        return;
+      }
       props.onVisibleChange(false);
     }, CLOSE_SETTLE_MS);
   };
 
-  const { onResend } = props;
+  const { onResend, onVerify } = props;
   const onResendPress = onResend
     ? () => {
         resendingRef.current = true;
@@ -72,10 +83,17 @@ export function OtpPrompt(props: OtpPromptProps) {
       }
     : undefined;
 
+  const onVerifyPress = (code: string) => {
+    verifyingRef.current = true;
+    setAwaitingResult(true);
+    onVerify(code);
+  };
+
   return (
     <NativeOtpAlert
       key={openCount}
       {...props}
+      onVerify={onVerifyPress}
       onVisibleChange={handleVisibleChange}
       cooldown={cooldown}
       onResendPress={onResendPress}

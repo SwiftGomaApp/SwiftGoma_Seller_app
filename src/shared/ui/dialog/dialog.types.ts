@@ -16,7 +16,6 @@ export type DialogFrameProps = {
   message?: string;
   buttons: DialogButton[];
   onRequestClose?: () => void;
-  /** false: tapping outside and the Android back button do nothing. Default true. */
   dismissible?: boolean;
   onShow?: () => void;
   children?: ReactNode;

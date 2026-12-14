@@ -4,7 +4,6 @@ import { View, type StyleProp, type ViewStyle } from "react-native";
 
 import { useThemeColors } from "@/core/theme";
 
-/** Every illustration is drawn on this fixed canvas, then scaled to fit. */
 export const CANVAS_WIDTH = 320;
 export const CANVAS_HEIGHT = 300;
 const MAX_SCALE = 1.25;
@@ -31,7 +30,6 @@ export function Icon({ ios, android, size, color }: IconProps) {
   );
 }
 
-/** Scales the 320×300 drawing to the space it gets, keeping its proportions. */
 export function IllustrationCanvas({ children }: { children: ReactNode }) {
   const [scale, setScale] = useState(0);
 
@@ -74,7 +72,6 @@ export function IllustrationCanvas({ children }: { children: ReactNode }) {
 
 const SHADOW = "0px 8px 24px rgba(12, 10, 9, 0.08)";
 
-/** A white rounded card with a soft shadow, placed absolutely on the canvas. */
 export function Card({
   style,
   children,
@@ -97,7 +94,6 @@ export function Card({
   );
 }
 
-/** Dashed loop drawn behind the cards, like a travelled path. */
 export function Orbit({ style }: { style: StyleProp<ViewStyle> }) {
   const colors = useThemeColors();
   return (
@@ -116,7 +112,6 @@ export function Orbit({ style }: { style: StyleProp<ViewStyle> }) {
   );
 }
 
-/** A rounded square with an icon, used for product photos and logos. */
 export function IconTile({
   ios,
   android,
@@ -140,7 +135,6 @@ export function IconTile({
   );
 }
 
-/** A small cluster of dots used as decoration. */
 export function Sparkle({
   style,
   color,
@@ -167,7 +161,6 @@ export function Sparkle({
   );
 }
 
-/** Adds transparency to a #RRGGBB colour. */
 export function withAlpha(hex: string, alpha: number): string {
   const a = Math.round(alpha * 255)
     .toString(16)
