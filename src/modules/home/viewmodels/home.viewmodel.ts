@@ -11,6 +11,8 @@ export function useHomeViewModel() {
   const { user } = useAuth();
   const [isLoggingOut, setLoggingOut] = useState(false);
   const [isLogoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+  const [isAccountOpen, setAccountOpen] = useState(false);
+  const [isNotificationsOpen, setNotificationsOpen] = useState(false);
 
   const askLogout = useCallback(() => setLogoutConfirmOpen(true), []);
   const cancelLogout = useCallback(() => setLogoutConfirmOpen(false), []);
@@ -31,5 +33,9 @@ export function useHomeViewModel() {
     logout,
     isLoggingOut,
     isLogoutConfirmOpen,
+    isAccountOpen,
+    setAccountOpen,
+    isNotificationsOpen,
+    setNotificationsOpen,
   };
 }

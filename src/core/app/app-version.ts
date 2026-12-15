@@ -1,9 +1,9 @@
 import * as Application from "expo-application";
-import Constants, { ExecutionEnvironment } from "expo-constants";
+import { isRunningInExpoGo } from "expo";
+import Constants from "expo-constants";
 
 export function getAppVersion(): string {
-  const isExpoGo =
-    Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+  const isExpoGo = isRunningInExpoGo();
   const version =
     (isExpoGo ? null : Application.nativeApplicationVersion) ??
     Constants.expoConfig?.version ??

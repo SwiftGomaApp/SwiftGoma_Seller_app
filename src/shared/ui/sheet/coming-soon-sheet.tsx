@@ -29,7 +29,7 @@ export function ComingSoonSheet({
           onClose={() => onOpenChange(false)}
         />
         <View className="flex-1 items-center justify-center">
-          <Text className="font-sans-semibold text-[16px] text-muted-foreground">
+          <Text className="font-sans text-[13px] text-muted-foreground">
             Bientôt disponible
           </Text>
         </View>

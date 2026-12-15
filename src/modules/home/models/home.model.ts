@@ -1,6 +1,8 @@
 import type { UserStatus } from "@swiftgomaapp/client";
 
 export const homeContent = {
+  account: "Compte",
+  notifications: "Notifications",
   logout: "Se déconnecter",
   loggingOut: "Déconnexion…",
   logoutConfirm: {

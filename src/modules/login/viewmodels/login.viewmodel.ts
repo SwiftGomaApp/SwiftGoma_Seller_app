@@ -1,3 +1,4 @@
+import { isApiError } from "@swiftgomaapp/client";
 import { useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { Alert } from "react-native";
@@ -73,6 +74,11 @@ export function useLoginViewModel() {
         router.replace("/home");
       } catch (error) {
         await shownLongEnough;
+        if (isApiError(error) && error.code === "ACCOUNT_APP_MISMATCH") {
+          setOtpOpen(false);
+          router.replace("/seller-only");
+          return;
+        }
         setOtpError(getErrorMessage(error));
         setVerifying(false);
       }
@@ -89,14 +95,11 @@ export function useLoginViewModel() {
     }
   }, [email]);
 
-  const signInWithGoogle = useCallback(() => {
-  }, []);
+  const signInWithGoogle = useCallback(() => {}, []);
 
-  const signInWithApple = useCallback(() => {
-  }, []);
+  const signInWithApple = useCallback(() => {}, []);
 
-  const forgotPassword = useCallback(() => {
-  }, []);
+  const forgotPassword = useCallback(() => {}, []);
 
   const goToRegister = useCallback(() => {
     router.push("/register");
